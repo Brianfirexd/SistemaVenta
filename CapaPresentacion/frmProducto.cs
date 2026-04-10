@@ -27,7 +27,7 @@ namespace CapaPresentacion
             cboestado.Items.Add(new OpcionCombo() { Valor = 0, Texto = "No Activo" });
             cboestado.DisplayMember = "Texto";
             cboestado.ValueMember = "Valor";
-            cboestado.SelectedIndex = 0;
+            cboestado.SelectedIndex = 1;
 
 
             List<Categoria> listacategoria = new CN_Categoria().Listar();
@@ -38,7 +38,11 @@ namespace CapaPresentacion
             }
             cbocategoria.DisplayMember = "Texto";
             cbocategoria.ValueMember = "Valor";
-            cbocategoria.SelectedIndex = 0;
+            if (cbocategoria.Items.Count > 0)
+            {
+                cbocategoria.SelectedIndex = 0;
+            }
+            
 
 
             foreach (DataGridViewColumn columna in dgvdata.Columns)
@@ -51,7 +55,7 @@ namespace CapaPresentacion
             }
             cbobusqueda.DisplayMember = "Texto";
             cbobusqueda.ValueMember = "Valor";
-            cbobusqueda.SelectedIndex = 0;
+            cbobusqueda.SelectedIndex = 1;
 
 
 

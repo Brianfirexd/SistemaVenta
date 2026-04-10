@@ -392,7 +392,8 @@ namespace CapaPresentacion
                 var result = MessageBox.Show("Numero de venta generada:\n" + numeroDocumento + "\n\n¿Desea copiar al portapapeles?", "Mensaje", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
 
                 if (result == DialogResult.Yes)
-                    Clipboard.SetText(numeroDocumento);
+                    Clipboard.Clear();
+                Clipboard.SetText(numeroDocumento);
 
                 txtdocumentocliente.Text = "";
                 txtnombrecliente.Text = "";
@@ -404,6 +405,11 @@ namespace CapaPresentacion
                 MessageBox.Show(mensaje, "Mensaje", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 
 
+
+        }
+
+        private void label10_Click(object sender, EventArgs e)
+        {
 
         }
     }

@@ -54,28 +54,41 @@ namespace CapaPresentacion
         }
 
 
-        private void AbrirFormulario(IconMenuItem menu, Form formulario) {
-
-            if (MenuActivo != null) {
-                MenuActivo.BackColor = Color.White;
+        private void AbrirFormulario(IconMenuItem menu, Form formulario)
+        {
+            // 1) Restaurar color original a TODOS los items principales del MenuStrip
+            foreach (ToolStripItem item in this.menu.Items) // "menu" es tu MenuStrip
+            {
+                if (item is IconMenuItem iconItem)
+                {
+                    iconItem.BackColor = Color.FromArgb(26, 32, 40); // color base que pediste
+                    iconItem.ForeColor = Color.White; // opcional: asegurar texto visible
+                }
             }
+
+            // 2) Marcar el menú activo
             menu.BackColor = Color.Silver;
+            menu.ForeColor = Color.Black; // opcional: texto visible en el seleccionado
             MenuActivo = menu;
 
-            if (FormularioActivo != null) {
+            // 3) Cerrar formulario anterior
+            if (FormularioActivo != null)
+            {
                 FormularioActivo.Close();
             }
 
+            // 4) Abrir el nuevo formulario dentro del contenedor
             FormularioActivo = formulario;
             formulario.TopLevel = false;
             formulario.FormBorderStyle = FormBorderStyle.None;
             formulario.Dock = DockStyle.Fill;
             formulario.BackColor = Color.SteelBlue;
 
+            // opcional: limpiar controles previos del contenedor (evita duplicados)
+            contenedor.Controls.Clear();
+
             contenedor.Controls.Add(formulario);
             formulario.Show();
-
-
         }
 
 
@@ -141,17 +154,22 @@ namespace CapaPresentacion
             AbrirFormulario(menureportes, new frmReporteVentas());
         }
 
-        private void menuacercade_Click(object sender, EventArgs e)
+        /*private void menuacercade_Click(object sender, EventArgs e)
         {
             mdAcercade md = new mdAcercade();
             md.ShowDialog();
-        }
+        }*/
 
         private void btnsalir_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("¿Desea salir?", "Mensaje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes) { 
                 this.Close();
             }
+        }
+
+        private void contenedor_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

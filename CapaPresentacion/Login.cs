@@ -15,9 +15,15 @@ namespace CapaPresentacion
 {
     public partial class Login : Form
     {
+        
+        
         public Login()
         {
             InitializeComponent();
+
+
+            var lista = new CN_Usuario().Listar();
+            MessageBox.Show("Usuarios encontrados: " + lista.Count.ToString());
         }
 
         private void btncancelar_Click(object sender, EventArgs e)
@@ -57,5 +63,9 @@ namespace CapaPresentacion
             this.Show();
         }
 
+        private void Login_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

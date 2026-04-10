@@ -316,7 +316,8 @@ namespace CapaPresentacion
                 var result = MessageBox.Show("Numero de compra generada:\n" + numerodocumento + "\n\n¿Desea copiar al portapapeles?", "Mensaje", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
 
                 if (result == DialogResult.Yes)
-                    Clipboard.SetText(numerodocumento);
+                    Clipboard.Clear();
+                Clipboard.SetText(numerodocumento);
 
                 txtidproveedor.Text = "0";
                 txtdocproveedor.Text = "";
